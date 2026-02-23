@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vote Results</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body {
+    background-image: url('/static/voting_bg.png'); /* ensure this is in your static folder */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+  }
+  .card, table {
+    background-color: rgba(255, 255, 255, 0.9); /* semi-transparent for readability */
+  }
+  h2 {
+    color: #fff; /* so header is visible on background */
+  }
+</style>
+</head>
+<body class="py-4">
+<div class="container mt-4">
+  <h2 class="mb-3 text-center">Vote Results & Summary</h2>
+
+  <!-- Vote Tally Summary -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-8">
+      <div class="card p-3 shadow-sm">
+        <h5 class="mb-3">Vote Tally Summary</h5>
+        <div class="row">
+          {% for candidate, count in tally.items() %}
+            <div class="col-sm-6 col-md-4 mb-2">
+              <div class="p-2 border rounded text-center">
+                <strong>{{ candidate }}</strong>
+                <div class="mt-1">
+                  <span class="badge bg-primary">{{ count }}</span>
+                  <span class="small ms-2">votes</span>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blockchain Table -->
+  {% if chain %}
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered text-center">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Voter Hash</th>
+          <th>Candidate</th>
+          <th>Timestamp</th>
+          <th>Block Hash</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for block in chain %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td style="word-break:break-all; max-width:200px;">{{ block.voter_hash }}</td>
+          <td>{{ block.candidate }}</td>
+          <td>{{ block.timestamp }}</td>
+          <td style="word-break:break-all; max-width:250px;">{{ block.block_hash }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-center mt-4 text-white">No votes recorded yet.</p>
+  {% endif %}
+
+  <div class="text-center mt-3">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-image: url('/static/voting_bg.png'); /* ensure this is in your static folder */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+    }
+    .dashboard-card {
+      background-color: rgba(255, 255, 255, 0.9); /* semi-transparent for readability */
+      border-radius: 10px;
+      max-width: 400px;
+    }
+    h2 {
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body class="d-flex justify-content-center align-items-center vh-100">
+  <div class="text-center p-4 shadow dashboard-card">
+
+    <!-- Welcome message -->
+    <h2>Welcome {{ email }}!</h2>
+    <p><strong>Date of Birth:</strong> {{ dob }}</p>
+    <p><strong>Age:</strong> {{ age }}</p>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show mt-2" role="alert">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Voting eligibility -->
+    {% if age >= 18 %}
+      <p class="text-success">✅ You are verified and eligible to vote</p>
+      <div class="d-grid gap-2 mx-auto" style="max-width:300px">
+        <a href="{{ url_for('vote') }}" class="btn btn-primary">Proceed to Vote</a>
+        <a href="{{ url_for('results') }}" class="btn btn-outline-primary">View Results</a>
+      </div>
+    {% else %}
+      <p class="text-danger">❌ You are not eligible to vote</p>
+      <div class="d-grid gap-2 mx-auto" style="max-width:300px">
+        <a href="{{ url_for('results') }}" class="btn btn-outline-primary">View Results</a>
+      </div>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

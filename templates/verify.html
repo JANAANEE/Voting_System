@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify Your Vote</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body {
+    background-image: url('/static/voting_bg.png'); /* Make sure it's in your static folder */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+  }
+  .card {
+    background-color: rgba(255, 255, 255, 0.9); /* semi-transparent for readability */
+  }
+</style>
+</head>
+<body class="d-flex justify-content-center align-items-start py-5">
+<div class="container mt-5">
+  <h2 class="text-center mb-4 text-white">Verify Your Vote</h2>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <form method="POST" class="card p-4 shadow-sm">
+        <div class="mb-3">
+          <label for="email" class="form-label">Enter Your Email:</label>
+          <input type="email" name="email" id="email" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Check Vote</button>
+      </form>
+
+      {% if block %}
+      <div class="card p-3 mt-4 shadow-sm">
+        <h5>Vote Details ✅</h5>
+        <p><strong>Voter Email Hash:</strong> {{ block.voter_email_hash }}</p>
+        <p><strong>Candidate Voted:</strong> {{ block.candidate }}</p>
+        <p><strong>Timestamp:</strong> {{ block.timestamp }}</p>
+        <p><strong>Block Hash:</strong> {{ block.hash }}</p>
+      </div>
+      {% elif block is not none %}
+      <div class="alert alert-warning mt-4" role="alert">
+        No vote recorded for this email ❌
+      </div>
+      {% endif %}
+
+      {% if integrity_status %}
+      <div class="alert alert-info mt-3 text-center" role="alert">
+        {{ integrity_status }}
+      </div>
+      {% endif %}
+
+      <div class="text-center mt-3">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
